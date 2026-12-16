@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee4">
+  <title>Paperplane — letters for later</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header><a href="./" class="wordmark">paperplane<span> / a time capsule</span></a><span class="privacy">PRIVATE BY DESIGN</span></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">A NOTE TO YOUR FUTURE SELF</p><h1>Write it down.<br><em>Let it travel.</em></h1><p class="lead">Leave a small message for a day that hasn't arrived yet.</p></div><img src="assets/paperplane.svg" alt="" aria-hidden="true"></section>
+    <section class="write">
+      <div class="write-head"><span>NEW LETTER</span><span>STAYS ON THIS DEVICE</span></div>
+      <form id="letterForm">
+        <label for="letterTitle">A title for later</label><input id="letterTitle" maxlength="70" required placeholder="What do you want to remember?">
+        <label for="letterBody">Your letter</label><textarea id="letterBody" rows="5" maxlength="2000" required placeholder="Start anywhere…"></textarea>
+        <div class="form-end"><label class="date-label" for="openDate">Open on <input id="openDate" type="date" required></label><span id="charCount">0 / 2000</span><button type="submit">Seal this letter <span>↗</span></button></div>
+      </form>
+    </section>
+    <section class="capsules"><div class="section-head"><h2>In the distance</h2><span id="letterCount">0 letters</span></div><div id="letterList" class="letter-list"></div><p id="empty" class="empty">The mailbox is quiet. Write your first note above.</p></section>
+  </main>
+  <footer><span>LETTERS ARE STORED LOCALLY, NOT ENCRYPTED</span><span>Keep this device private.</span></footer>
+  <dialog id="reader"><button id="closeReader" aria-label="Close letter">×</button><p class="eyebrow">A LETTER FROM THE PAST</p><h2 id="readerTitle"></h2><time id="readerDate"></time><p id="readerBody"></p><button id="deleteLetter" class="delete">Delete letter</button></dialog>
+</body>
+</html>
