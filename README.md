@@ -15,7 +15,7 @@ HTML5, CSS3, vanilla JavaScript, SVG and browser local storage.
 
 ## Usage
 
-Open `index.html`, write a note and choose its opening date. Letters remain in the current browser profile.
+Open `index.html`, write a note and choose a future opening date. Letters remain in the current browser profile.
 
 ## GitHub Pages
 

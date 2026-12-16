@@ -6,7 +6,8 @@ const reader = document.querySelector("#reader");
 let letters = [];
 let openedId = null;
 function todayKey() { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`; }
-dateInput.min = todayKey();
+function tomorrowKey() { const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); return `${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,"0")}-${String(tomorrow.getDate()).padStart(2,"0")}`; }
+dateInput.min = tomorrowKey();
 function load() { try { const saved = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(saved) ? saved.filter(x => x && typeof x.id === "string" && typeof x.body === "string" && typeof x.openDate === "string") : []; } catch { return []; } }
 function persist() { try { localStorage.setItem(key, JSON.stringify(letters)); return true; } catch { alert("The browser could not save this letter. Try a shorter note or free local storage."); return false; } }
 function render() {
@@ -34,9 +35,9 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   const title = document.querySelector("#letterTitle").value.trim();
   const body = bodyInput.value.trim();
-  if (!title || !body || dateInput.value < todayKey()) { alert("Add a title, a letter and a date today or later."); return; }
+  if (!title || !body || dateInput.value <= todayKey()) { alert("Add a title, a letter and a future opening date."); return; }
   letters.push({ id: `${Date.now()}-${Math.random()}`, title, body, openDate: dateInput.value, createdAt: new Date().toISOString() });
-  if (persist()) { form.reset(); document.querySelector("#charCount").textContent = "0 / 2000"; dateInput.min = todayKey(); render(); }
+  if (persist()) { form.reset(); document.querySelector("#charCount").textContent = "0 / 2000"; dateInput.min = tomorrowKey(); render(); }
 });
 document.querySelector("#closeReader").addEventListener("click", () => reader.close());
 document.querySelector("#deleteLetter").addEventListener("click", () => {
